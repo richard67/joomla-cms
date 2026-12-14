@@ -174,7 +174,7 @@ class MailTest extends UnitTestCase
             // Single emails and name
             ['test@example.com', 'test_name',
                 [
-                    ['test@example.com', 'test_name']
+                    ['test@example.com', 'test_name'],
                 ],
             ],
             // Multiple emails with same name
