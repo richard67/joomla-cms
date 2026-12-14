@@ -173,14 +173,16 @@ class MailTest extends UnitTestCase
         return [
             // Single emails and name
             ['test@example.com', 'test_name',
-                ['test@example.com' => ['test@example.com', 'test_name']],
+                [
+                    ['test@example.com', 'test_name']
+                ],
             ],
             // Multiple emails with same name
             [
                 ['test_1@example.com', 'test_2@example.com'], 'test_name',
                 [
-                    'test_1@example.com' => ['test_1@example.com', 'test_name'],
-                    'test_2@example.com' => ['test_2@example.com', 'test_name'],
+                    ['test_1@example.com', 'test_name'],
+                    ['test_2@example.com', 'test_name'],
                 ],
             ],
             // Multiple emails with individual names
@@ -188,8 +190,8 @@ class MailTest extends UnitTestCase
                 ['test_1@example.com', 'test_2@example.com'],
                 ['test_name1', 'test_name2'],
                 [
-                    'test_1@example.com' => ['test_1@example.com', 'test_name1'],
-                    'test_2@example.com' => ['test_2@example.com', 'test_name2'],
+                    ['test_1@example.com', 'test_name1'],
+                    ['test_2@example.com', 'test_name2'],
                 ],
             ],
         ];
@@ -317,7 +319,7 @@ class MailTest extends UnitTestCase
     {
         // Build a partial mock object.
         $mailMock = $this->getMockBuilder(Mail::class)
-            ->setMethods(['SetLanguage', 'IsSMTP', 'IsMail'])
+            ->setMethods(['IsSMTP', 'IsMail'])
             ->getMock();
 
         $mailMock
