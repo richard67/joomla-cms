@@ -17,6 +17,9 @@
     "github-protocols": ["https"],
     "audit": {
       "ignore": { "PKSA-3mms-4n3p-ym65": "Temporary until Webauthn plugin has been updated." }
+    },
+    "allow-plugins": {
+      "cweagans/composer-patches": true
     }
   },
   "support": {
@@ -117,7 +120,8 @@
     "joomla/mediawiki": "^4.0",
     "joomla/test": "~4.0",
     "phpstan/phpstan": "^2.1.40",
-    "phpstan/phpstan-deprecation-rules": "^2.0.4"
+    "phpstan/phpstan-deprecation-rules": "^2.0.4",
+    "cweagans/composer-patches": "^2.0"
   },
   "replace": {
     "paragonie/random_compat": "9.99.99",
